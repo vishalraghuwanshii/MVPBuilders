@@ -1,0 +1,22 @@
+{
+  "name": "mvp-builders-prototype",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "MVP Builders — Inc. 5000 Design-Build, Roofing & Electrical Next.js Prototype",
+  "scripts": {
+    "dev": "next dev -p 3001",
+    "build": "next build",
+    "start": "next start -p 3001"
+  },
+  "dependencies": {
+    "lucide-react": "^0.546.0",
+    "next": "^15.3.3",
+    "react": "^19.0.1",
+    "react-dom": "^19.0.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.1.4",
+    "tailwindcss": "^4.1.4"
+  }
+}
