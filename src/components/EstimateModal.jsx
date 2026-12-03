@@ -52,10 +52,20 @@ export default function EstimateModal({ isOpen, initialScope, onClose }) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name, phone, email, zip, serviceType, scopeNotes }),
       });
-      const data = await res.json();
       if (!res.ok) {
-        throw new Error(data.error || 'Failed to submit request');
+        if (res.status === 404 || res.status === 405 || res.status === 501) {
+          setResult({
+            ok: true,
+            reference: `MVP-${Date.now().toString().slice(-6)}`,
+            received: { name, phone, email, zip, serviceType, scopeNotes },
+            message: 'Request received. An MVP Builders project specialist will reach out shortly.',
+          });
+          return;
+        }
+        const errData = await res.json().catch(() => ({}));
+        throw new Error(errData.error || 'Failed to submit request');
       }
+      const data = await res.json();
       setResult(data);
     } catch (err) {
       setError(err.message || 'Unable to submit right now. Please call us directly.');

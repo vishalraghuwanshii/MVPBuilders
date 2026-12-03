@@ -33,6 +33,7 @@ export default function Header({ onOpenEstimate, onOpenProposedPage }) {
   const [activeMegaCatId, setActiveMegaCatId] = useState('roofing');
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileSection, setMobileSection] = useState('services');
+  const [isScrolled, setIsScrolled] = useState(false);
 
   const headerRef = useRef(null);
   const closeTimerRef = useRef(null);
@@ -74,6 +75,15 @@ export default function Header({ onOpenEstimate, onOpenProposedPage }) {
   };
 
   useEffect(() => {
+    const onScroll = () => {
+      setIsScrolled(window.scrollY > 12);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => {
     const onDocClick = (e) => {
       if (headerRef.current && !headerRef.current.contains(e.target)) {
         setOpenMenu(null);
@@ -104,7 +114,11 @@ export default function Header({ onOpenEstimate, onOpenProposedPage }) {
     <header
       ref={headerRef}
       onMouseLeave={handleMenuLeave}
-      className="sticky top-0 z-40 w-full bg-[#063B2F]/95 backdrop-blur-md supports-[backdrop-filter]:bg-[#063B2F]/90 text-[#FAFAF7] border-b border-white/12 shadow-sm transition-colors"
+      className={`sticky top-0 z-40 w-full text-[#FAFAF7] border-b transition-all duration-200 ${
+        isScrolled
+          ? 'bg-[#042920]/90 backdrop-blur-xl supports-[backdrop-filter]:bg-[#042920]/85 border-white/15 shadow-lg'
+          : 'bg-[#042920] border-white/10 shadow-none'
+      }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-8 h-16 lg:h-18 flex items-center justify-between gap-3">
         {/* Transparent Logo Directly on Deep Forest Glass Header */}

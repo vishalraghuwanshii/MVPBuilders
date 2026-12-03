@@ -7,7 +7,7 @@
   "scripts": {
     "dev": "next dev -p 3001",
     "build": "next build",
-    "start": "next start -p 3001"
+    "start": "python3 -m http.server 3001 --directory out"
   },
   "dependencies": {
     "lucide-react": "^0.546.0",

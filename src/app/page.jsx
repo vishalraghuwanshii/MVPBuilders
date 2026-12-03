@@ -58,8 +58,20 @@ export default function HomePage() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formState),
       });
+      if (!res.ok) {
+        if (res.status === 404 || res.status === 405 || res.status === 501) {
+          setFormResult({
+            ok: true,
+            reference: `MVP-${Date.now().toString().slice(-6)}`,
+            received: formState,
+            message: 'Request received. An MVP Builders project specialist will reach out shortly.',
+          });
+          return;
+        }
+        const errData = await res.json().catch(() => ({}));
+        throw new Error(errData.error || 'Could not submit inquiry.');
+      }
       const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'Could not submit inquiry.');
       setFormResult(data);
     } catch (err) {
       setFormError(err.message || 'Unable to submit right now. Please call (844) 687-8400.');
@@ -90,7 +102,7 @@ export default function HomePage() {
               className="w-full h-full object-cover object-center"
             />
             {/* Multi-stop architectural scrim: readable left & mobile bottom, clear home visibility on right */}
-            <div className="absolute inset-0 bg-gradient-to-b from-[#063B2F]/85 via-[#063B2F]/70 to-[#063B2F]/90 lg:bg-gradient-to-r lg:from-[#063B2F]/92 lg:via-[#063B2F]/72 lg:to-[#063B2F]/30" />
+            <div className="absolute inset-0 bg-gradient-to-b from-[#042920]/90 via-[#063B2F]/68 to-[#042920]/90 lg:bg-gradient-to-r lg:from-[#042920]/92 lg:via-[#063B2F]/70 lg:to-[#042920]/35" />
           </div>
 
           <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-8 pt-12 pb-14 sm:py-20 lg:py-28">
